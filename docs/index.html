@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YAML Mastery Learning Platform</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Segoe UI',sans-serif;
+  background:#f4f6f9;
+  display:flex;
+}
+
+/* SIDEBAR */
+
+#navbar{
+  width:340px;
+  height:100vh;
+  position:fixed;
+  left:0;
+  top:0;
+  overflow-y:auto;
+  background:#111827;
+  color:white;
+  padding:25px 0;
+}
+
+#navbar header{
+  text-align:center;
+  font-size:20px;
+  font-weight:bold;
+  margin-bottom:25px;
+  letter-spacing:1px;
+}
+
+.nav-link{
+  display:block;
+  padding:12px 25px;
+  color:#cbd5e1;
+  text-decoration:none;
+  font-size:15px;
+  transition:0.2s;
+}
+
+.nav-link:hover{
+  background:#1f2937;
+  color:white;
+}
+
+/* MAIN */
+
+#main-doc{
+  margin-left:340px;
+  padding:40px;
+  width:calc(100% - 340px);
+}
+
+.main-section{
+  background:white;
+  padding:25px;
+  margin-bottom:40px;
+  border-radius:8px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.08);
+}
+
+.main-section header{
+  font-size:20px;
+  font-weight:bold;
+  margin-bottom:10px;
+  border-bottom:2px solid #2563eb;
+  padding-bottom:8px;
+}
+
+.description{
+  font-style:italic;
+  margin-bottom:15px;
+  color:#555;
+}
+
+pre{
+  margin:10px 0 15px 0;
+}
+
+code{
+  display:block;
+  background:#f3f4f6;
+  padding:15px;
+  border-radius:6px;
+  font-family:monospace;
+  font-size:14px;
+  white-space:pre;
+  overflow-x:auto;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+  #navbar{
+    width:260px;
+  }
+  #main-doc{
+    margin-left:260px;
+    width:calc(100% - 260px);
+  }
+}
+
+@media(max-width:700px){
+  #navbar{
+    position:relative;
+    width:100%;
+    height:auto;
+  }
+  #main-doc{
+    margin-left:0;
+    width:100%;
+    padding:20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav id="navbar">
+<header>YAML Mastery</header>
+
+<a class="nav-link" href="#syntax">1. Syntax</a>
+<a class="nav-link" href="#scalars">2. Scalars</a>
+<a class="nav-link" href="#lists">3. Lists</a>
+<a class="nav-link" href="#maps">4. Maps</a>
+<a class="nav-link" href="#nesting">5. Nesting</a>
+<a class="nav-link" href="#multiline">6. Multiline</a>
+<a class="nav-link" href="#anchors">7. Anchors</a>
+<a class="nav-link" href="#tags">8. Tags</a>
+<a class="nav-link" href="#multidoc">9. Multi-Docs</a>
+<a class="nav-link" href="#schema">10. Schema</a>
+<a class="nav-link" href="#docker">11. Docker</a>
+<a class="nav-link" href="#kubernetes">12. Kubernetes</a>
+<a class="nav-link" href="#ci">13. CI/CD</a>
+<a class="nav-link" href="#ansible">14. Ansible</a>
+<a class="nav-link" href="#security">15. Security</a>
+<a class="nav-link" href="#linuxlabs">16. Practical Labs</a>
+</nav>
+
+<main id="main-doc">
+
+<section class="main-section" id="syntax">
+<header>1. YAML Syntax</header>
+<div class="description">Defines structure using indentation and key-value pairs.</div>
+<pre><code>app: MyApp
+version: 1.0
+environment:
+  name: production</code></pre>
+</section>
+
+<section class="main-section" id="scalars">
+<header>2. Scalars</header>
+<div class="description">Represents strings, numbers, booleans, and null values.</div>
+<pre><code>name: "John"
+age: 30
+active: true
+price: 19.99
+value: null</code></pre>
+</section>
+
+<section class="main-section" id="lists">
+<header>3. Lists</header>
+<div class="description">Stores ordered collections of items.</div>
+<pre><code>servers:
+  - web1
+  - web2
+  - web3</code></pre>
+</section>
+
+<section class="main-section" id="maps">
+<header>4. Maps</header>
+<div class="description">Stores structured key-value data.</div>
+<pre><code>database:
+  host: localhost
+  port: 5432
+  username: admin</code></pre>
+</section>
+
+<section class="main-section" id="nesting">
+<header>5. Nesting</header>
+<div class="description">Creates hierarchical configuration.</div>
+<pre><code>application:
+  backend:
+    api:
+      timeout: 30</code></pre>
+</section>
+
+<section class="main-section" id="multiline">
+<header>6. Multiline Strings</header>
+<div class="description">Supports literal and folded block text.</div>
+<pre><code>description: |
+  Line 1
+  Line 2
+
+summary: >
+  This becomes
+  one line.</code></pre>
+</section>
+
+<section class="main-section" id="anchors">
+<header>7. Anchors & Aliases</header>
+<div class="description">Reuse configuration blocks.</div>
+<pre><code>defaults: &defaults
+  retries: 3
+  timeout: 30
+
+service:
+  &lt;&lt;: *defaults
+  url: api.example.com</code></pre>
+</section>
+
+<section class="main-section" id="tags">
+<header>8. Type Tags</header>
+<div class="description">Explicitly define data types.</div>
+<pre><code>port: !!int "8080"
+enabled: !!bool "true"</code></pre>
+</section>
+
+<section class="main-section" id="multidoc">
+<header>9. Multi-Document YAML</header>
+<div class="description">Separate multiple documents in one file.</div>
+<pre><code>---
+app: frontend
+---
+app: backend</code></pre>
+</section>
+
+<section class="main-section" id="schema">
+<header>10. Schema Validation</header>
+<div class="description">Validate YAML structure.</div>
+<pre><code>type: object
+properties:
+  name:
+    type: string
+required:
+  - name</code></pre>
+</section>
+
+<section class="main-section" id="docker">
+<header>11. Docker Compose</header>
+<div class="description">Define multi-container apps.</div>
+<pre><code>version: "3"
+services:
+  web:
+    image: nginx
+    ports:
+      - "8080:80"</code></pre>
+</section>
+
+<section class="main-section" id="kubernetes">
+<header>12. Kubernetes</header>
+<div class="description">Deploy container resources.</div>
+<pre><code>apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx
+spec:
+  containers:
+    - name: nginx
+      image: nginx</code></pre>
+</section>
+
+<section class="main-section" id="ci">
+<header>13. CI/CD</header>
+<div class="description">Automate pipelines.</div>
+<pre><code>name: CI
+on: push
+jobs:
+  build:
+    runs-on: ubuntu-latest</code></pre>
+</section>
+
+<section class="main-section" id="ansible">
+<header>14. Ansible</header>
+<div class="description">Automate infrastructure tasks.</div>
+<pre><code>- hosts: localhost
+  tasks:
+    - name: Install nginx
+      apt:
+        name: nginx
+        state: present</code></pre>
+</section>
+
+<section class="main-section" id="security">
+<header>15. YAML Security</header>
+<div class="description">Prevent unsafe parsing and misconfigurations.</div>
+<pre><code>- Validate untrusted YAML
+- Avoid yaml.load() without SafeLoader
+- Restrict file permissions</code></pre>
+</section>
+
+<section class="main-section" id="linuxlabs">
+<header>16. Real-World YAML Labs (Linux + Cyber Security)</header>
+<div class="description">Production-ready YAML examples for Linux users, DevOps engineers, and cybersecurity practitioners.</div>
+
+<strong>Install Required Tools (Ubuntu/Debian):</strong>
+<pre><code>sudo apt update
+sudo apt install docker docker-compose ansible yamllint python3-pip ufw auditd -y
+pip install pyyaml</code></pre>
+
+<hr>
+
+<h3>1. Secure Docker Web App with Resource Limits</h3>
+<pre><code>version: "3.8"
+services:
+  web:
+    image: nginx:latest
+    ports:
+      - "8080:80"
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 256M
+    read_only: true
+    restart: always</code></pre>
+
+<pre><code>docker-compose up -d</code></pre>
+
+<hr>
+
+<h3>2. Wazuh SIEM (Security Monitoring)</h3>
+<pre><code>version: "3"
+services:
+  wazuh:
+    image: wazuh/wazuh:latest
+    ports:
+      - "1514:1514"
+      - "5601:5601"</code></pre>
+
+<pre><code>docker-compose up -d</code></pre>
+
+<hr>
+
+<h3>3. Suricata IDS via Docker</h3>
+<pre><code>version: "3"
+services:
+  suricata:
+    image: jasonish/suricata
+    network_mode: host
+    cap_add:
+      - NET_ADMIN
+    volumes:
+      - ./logs:/var/log/suricata</code></pre>
+
+<hr>
+
+<h3>4. OpenVAS Vulnerability Scanner</h3>
+<pre><code>version: "3"
+services:
+  openvas:
+    image: immauss/openvas
+    ports:
+      - "8081:9392"</code></pre>
+
+<hr>
+
+<h3>5. Ansible Linux Hardening Playbook</h3>
+<pre><code>- hosts: localhost
+  become: yes
+  tasks:
+    - name: Disable root SSH login
+      lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: '^PermitRootLogin'
+        line: 'PermitRootLogin no'
+
+    - name: Enable UFW
+      ufw:
+        state: enabled</code></pre>
+
+<pre><code>ansible-playbook hardening.yml</code></pre>
+
+<hr>
+
+<h3>6. UFW Firewall Rules YAML</h3>
+<pre><code>- hosts: localhost
+  become: yes
+  tasks:
+    - ufw:
+        rule: allow
+        port: 22
+    - ufw:
+        rule: allow
+        port: 80
+    - ufw:
+        rule: deny
+        port: 23</code></pre>
+
+<hr>
+
+<h3>7. Auditd Monitoring Rule</h3>
+<pre><code>- hosts: localhost
+  become: yes
+  tasks:
+    - lineinfile:
+        path: /etc/audit/rules.d/audit.rules
+        line: "-w /etc/passwd -p wa -k passwd_changes"</code></pre>
+
+<hr>
+
+<h3>8. Fail2Ban Jail YAML Concept</h3>
+<pre><code>jail:
+  sshd:
+    enabled: true
+    port: 22
+    maxretry: 5
+    bantime: 3600</code></pre>
+
+<hr>
+
+<h3>9. GitHub Actions Security Scan</h3>
+<pre><code>name: Security Pipeline
+on: push
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Run Trivy Scan
+        run: |
+          sudo apt install wget
+          wget https://github.com/aquasecurity/trivy/releases/latest/download/trivy_0.44.0_Linux-64bit.deb
+          sudo dpkg -i trivy_0.44.0_Linux-64bit.deb
+          trivy fs .</code></pre>
+
+<hr>
+
+<h3>10. Kubernetes Pod Security Context</h3>
+<pre><code>apiVersion: v1
+kind: Pod
+metadata:
+  name: secure-nginx
+spec:
+  securityContext:
+    runAsUser: 1000
+    runAsNonRoot: true
+  containers:
+    - name: nginx
+      image: nginx
+      securityContext:
+        readOnlyRootFilesystem: true</code></pre>
+
+<hr>
+
+<h3>11. ELK Stack (Basic Logging Stack)</h3>
+<pre><code>version: "3"
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.9.0
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.9.0
+    ports:
+      - "5601:5601"</code></pre>
+
+<hr>
+
+<h3>12. File Integrity Monitoring Script (YAML Inventory)</h3>
+<pre><code>files:
+  - /etc/passwd
+  - /etc/shadow
+  - /etc/ssh/sshd_config</code></pre>
+
+Python checker:
+<pre><code>import yaml, hashlib
+
+with open("monitor.yml") as f:
+    data = yaml.safe_load(f)
+
+for file in data["files"]:
+    with open(file,"rb") as f:
+        print(file, hashlib.sha256(f.read()).hexdigest())</code></pre>
+
+<hr>
+
+<h3>13. Automated Backup via Docker</h3>
+<pre><code>version: "3"
+services:
+  backup:
+    image: alpine
+    volumes:
+      - /home:/backup
+    command: tar -czf /backup/home-backup.tar.gz /backup</code></pre>
+
+<hr>
+
+<h3>14. Validate YAML Files</h3>
+<pre><code>yamllint docker-compose.yml
+yamllint hardening.yml</code></pre>
+
+<hr>
+
+<h3>15. Secure YAML Parsing (Python)</h3>
+<pre><code>import yaml
+with open("config.yml") as f:
+    data = yaml.safe_load(f)</code></pre>
+
+<strong>Security Rule:</strong>
+<pre><code>Never use yaml.load() without SafeLoader.</code></pre>
+
+<hr>
+
+
+</section>
+
+</main>
+</body>
+</html>
