@@ -1,5 +1,6 @@
 # YAML Learning Docs
 
+<img width="1354" height="647" alt="image" src="https://github.com/user-attachments/assets/112288e1-47cc-4f2f-b613-dde59711b957" />
 
 Live Preview:
 [https://saideresearch.github.io/yaml/](https://saideresearch.github.io/yaml/)
